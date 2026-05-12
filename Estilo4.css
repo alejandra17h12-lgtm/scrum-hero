@@ -1,0 +1,403 @@
+
+body{
+margin:0;
+font-family:'Comic Sans MS';
+
+
+background-image:url("Fondoo.png");
+
+
+background-size:cover;
+
+
+background-repeat:no-repeat;
+
+
+background-position:center;
+
+
+background-attachment:fixed;
+}
+
+
+
+.book{
+position:relative;
+width:100%;
+min-height:100vh;
+overflow:hidden;
+}
+
+
+.page{
+position:absolute;
+width:100%;
+min-height:100vh;
+left:100%;
+top:0;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:flex-start;
+
+padding:15px;
+box-sizing:border-box;
+transition:0.5s;
+
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(3px);
+}
+
+.page.active{
+left:0;
+}
+
+
+.titulo{
+font-size:28px;
+text-align:center;
+margin-bottom:10px;
+}
+
+.panel{
+background:white;
+border:3px solid black;
+border-radius:15px;
+padding:12px;
+margin:8px;
+width:90%;
+max-width:350px;
+box-shadow:4px 4px black;
+position:relative;
+}
+
+/* FINAL */
+.final{
+background:#f8f8f8;
+}
+
+/* GLOBO */
+.globo{
+background:white;
+border:2px solid black;
+border-radius:20px;
+padding:8px;
+font-size:12px;
+position:absolute;
+top:-20px;
+left:10px;
+box-shadow:2px 2px black;
+}
+
+/* PERSONAJES */
+.personaje{
+width:90px;
+display:block;
+margin:auto;
+}
+
+/* HERO */
+.hero{
+width:300px;
+max-width:50vw;
+display:block;
+margin:auto;
+}
+
+/* BOTONES */
+button{
+padding:8px 16px;
+border:none;
+background:#c68eb9;
+color:white;
+font-weight:bold;
+border-radius:10px;
+cursor:pointer;
+box-shadow:2px 2px black;
+margin:5px;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+
+
+/* NAVEGACION */
+.nav{
+margin-top:auto;
+}
+/* PERSONAJE LADO */
+.personaje-lado{
+position:absolute;
+left:10px;   /* 👈 ahora está a la izquierda */
+top:80px;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+/* IMAGEN PERSONAJE */
+.img-lado{
+width:350px;
+max-width:20vw;
+}
+
+/* GLOBO */
+.globo-lado{
+background:white;
+border:2px solid black;
+border-radius:20px;
+padding:8px;
+font-size:12px;
+max-width:160px;
+text-align:center;
+margin-bottom:5px;
+box-shadow:2px 2px black;
+position:relative;
+}
+
+/* COLITA DEL GLOBO */
+.globo-lado::after{
+content:"";
+position:absolute;
+bottom:-10px;
+right:20px;
+border-width:6px;
+border-style:solid;
+border-color:black transparent transparent transparent;
+}
+
+/* CONTENEDOR DE LAS AREAS */
+.areas-container{
+display:flex;
+justify-content:center;
+align-items:flex-start;
+gap:20px;
+width:100%;
+flex-wrap:wrap;
+}
+
+/* CUADROS */
+.areas{
+width:250px;
+max-width:40%;
+}
+/* PERSONAJES COMPARACION */
+.personaje-comparacion{
+position:absolute;
+top:100px;
+display:flex;
+flex-direction:column;
+align-items:center;
+z-index:2;
+}
+
+/* IZQUIERDA */
+.personaje-comparacion.izquierda{
+left:20px;
+}
+
+/* DERECHA */
+.personaje-comparacion.derecha{
+right:20px;
+}
+
+/* IMAGENES GRANDES */
+.img-comparacion{
+width:320px;
+max-width:22vw;
+}
+
+/* GLOBOS */
+.globo-comparacion{
+background:white;
+border:2px solid black;
+border-radius:20px;
+padding:10px;
+font-size:13px;
+max-width:180px;
+text-align:center;
+margin-bottom:8px;
+box-shadow:3px 3px black;
+}
+
+/* CENTRO */
+.comparacion-centro{
+display:flex;
+gap:20px;
+justify-content:center;
+align-items:flex-start;
+flex-wrap:wrap;
+margin-top:40px;
+z-index:1;
+}
+/* HERO FINAL */
+.hero-final{
+width:250px;
+display:block;
+margin:auto;
+margin-top:10px;
+}
+
+/* QUIZ */
+.quiz-options{
+display:flex;
+flex-direction:column;
+gap:10px;
+margin-top:20px;
+}
+
+.option-btn{
+background:#7b2cff;
+color:white;
+font-size:16px;
+padding:12px;
+border-radius:12px;
+border:3px solid black;
+cursor:pointer;
+transition:0.3s;
+}
+
+.option-btn:hover{
+transform:scale(1.03);
+background:#cd78bc;
+}
+
+/* RESULTADO */
+.resultado-img{
+width:280px;
+display:block;
+margin:auto;
+margin-top:15px;
+}
+
+/* TEXTO RESULTADO */
+#finalMessage{
+font-size:20px;
+font-weight:bold;
+text-align:center;
+}
+
+/* ========================= */
+/* RESPONSIVE PARA CELULAR */
+/* ========================= */
+
+@media screen and (max-width:768px){
+
+body{
+overflow:auto;
+background-attachment:scroll;
+}
+
+/* PAGINAS */
+.page{
+padding:10px;
+height:auto;
+min-height:100vh;
+overflow-y:auto;
+}
+
+/* TITULO */
+.titulo{
+font-size:22px;
+}
+
+/* PANELES */
+.panel{
+width:95%;
+max-width:95%;
+font-size:14px;
+padding:10px;
+}
+
+/* HERO */
+.hero{
+width:180px;
+max-width:80vw;
+}
+
+/* PERSONAJES LATERALES */
+.personaje-lado{
+position:relative;
+top:0;
+left:0;
+margin-bottom:15px;
+width:100%;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+/* IMAGEN PERSONAJE */
+.img-lado{
+width:160px;
+max-width:60vw;
+}
+
+/* GLOBOS */
+.globo-lado{
+max-width:220px;
+font-size:11px;
+}
+
+/* COMPARACION */
+.personaje-comparacion{
+position:relative;
+top:0;
+left:0;
+right:0;
+margin:10px 0;
+}
+
+/* IMAGENES COMPARACION */
+.img-comparacion{
+width:170px;
+max-width:60vw;
+}
+
+/* CENTRO COMPARACION */
+.comparacion-centro{
+flex-direction:column;
+align-items:center;
+margin-top:10px;
+}
+
+/* AREAS */
+.areas{
+width:90%;
+max-width:90%;
+}
+
+/* BOTONES */
+button{
+font-size:14px;
+padding:10px 14px;
+}
+
+/* OPCIONES QUIZ */
+.option-btn{
+font-size:14px;
+padding:10px;
+}
+
+/* IMAGEN RESULTADO */
+.resultado-img{
+width:180px;
+}
+
+/* HERO FINAL */
+.hero-final{
+width:170px;
+}
+
+/* NAVEGACION */
+.nav{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+}
